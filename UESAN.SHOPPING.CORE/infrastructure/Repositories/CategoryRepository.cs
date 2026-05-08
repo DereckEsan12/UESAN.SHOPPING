@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using System.Reflection.Metadata;
 using System.Text;
 using UESAN.SHOPPING.CORE.Core.Entities;
+using UESAN.SHOPPING.CORE.Core.interfaces;
 using UESAN.SHOPPING.CORE.infrastructure.Data;
 
 namespace UESAN.SHOPPING.CORE.infrastructure.Repositories
 {
-    public class CategoryRepository
+    public class CategoryRepository : ICategoryRepository
     {
         private readonly StoreDbContext _context;
 
@@ -54,7 +55,7 @@ namespace UESAN.SHOPPING.CORE.infrastructure.Repositories
                                 .FirstOrDefaultAsync();
             if (existingCategory != null)
             {
-                existingCategory.IsActive = false;
+                _context.Category.Remove(existingCategory);
                 await _context.SaveChangesAsync();
             }
         }
